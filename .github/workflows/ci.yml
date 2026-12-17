@@ -1,0 +1,38 @@
+name: Java CI — Build & Verify
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Compile application sources
+        run: |
+          mkdir -p build/classes
+          find src -name "*.java" > build/sources.txt
+          javac --release 17 -encoding UTF-8 -d build/classes @build/sources.txt
+
+      - name: Package executable JAR
+        run: |
+          mkdir -p build/dist
+          jar cfe build/dist/EInventorySystem.jar com.einventory.Main -C build/classes .
+
+      - name: Compile & run automated verification suite (24 assertions)
+        run: |
+          mkdir -p build/test-classes
+          javac --release 17 -encoding UTF-8 -cp build/classes -d build/test-classes test/com/einventory/SystemTest.java
+          java -cp build/classes:build/test-classes com.einventory.SystemTest

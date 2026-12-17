@@ -1,0 +1,23 @@
+# Compiled intermediate build outputs (dist/EInventorySystem.jar is kept as release artifact)
+build/
+*.class
+
+# Local runtime persistence database (auto-seeded on first run)
+data/
+
+# IDE & Editor settings
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary logs & exports
+*.log
+*_receipt.txt
